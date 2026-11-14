@@ -17,7 +17,7 @@
 void initialize() {
 	
     x.reset_position();
-	Themes::set(Themes::ID::DSA);
+	Themes::set(Themes::ID::MC);
 	initializeGUI();
 	Screens::init();
 	Screens::show_main();

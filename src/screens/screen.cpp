@@ -4,6 +4,7 @@
     #include "subsystem.hpp"
     #include "fonts.hpp"
     #include "imgs.hpp"
+#include <cstdint>
     #include <string>
     int ID = 0;
     namespace {
@@ -37,6 +38,7 @@ lv_obj_t* roler2;
     int32_t what_s2 = 0;
     int32_t awpx = 150;
     int32_t awpy = 12;
+
     std::string auton_name = "";
     lv_color_t  disconected1 = lv_color_hex(0x8f8e8d);
     lv_color_t  disconected2 = lv_color_hex(0x212121);
@@ -46,7 +48,7 @@ lv_obj_t* roler2;
     lv_color_t  med2 = lv_color_hex(0xebcc5e);
     lv_color_t  burn1 = lv_color_hex(0x2f0000);
     lv_color_t  burn2 = lv_color_hex(0x220000);
-    double auton_select = 1;
+    double auton_select = 7;
     lv_color_t  qc1 = lv_color_hex(0x8f8e8d);
     lv_color_t  qc2 = lv_color_hex(0x212121);
     lv_color_t  qc3 = lv_color_hex(0x8f8e8d);
@@ -224,8 +226,11 @@ lv_obj_t* roler2;
     // Red: 80% to maximum
     return lv_color_hex(0xFF0000);
 }
-
-
+std::string pos = std::to_string(lift1.get_position(1));;
+    void refresh_screen(lv_event_t * event) {
+        pos = std::to_string(lift1.get_position(1));
+        Screens::init();
+    }
     
     void update_motor_colors(lv_timer_t* timer)
 {
@@ -1163,7 +1168,12 @@ lv_obj_t* roler2;
     // -------------------------
     // debug
     // -------------------------
-     
+     UI::background(
+            debug_screen,
+            lv_color_hex(0x212121)
+        );
+     UI::label(debug_screen, pos.c_str(), 100, 100);
+     UI::create_button(debug_screen, "refresh", 200, 200, 50, 50,refresh_screen);
 
 
 

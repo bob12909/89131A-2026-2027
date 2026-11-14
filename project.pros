@@ -593,10 +593,10 @@
     },
     "upload_options": {
       "icon": "alien",
-      "slot": 5,
+      "slot": 2,
       "after": "run",
       "description": "17+ hours for ts"
     },
-    "use_early_access": false
+    "use_early_access": true
   }
 }

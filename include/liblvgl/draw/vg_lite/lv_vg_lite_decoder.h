@@ -14,7 +14,7 @@ extern "C" {
  *      INCLUDES
  *********************/
 
-#include "../../lvgl_public.h"
+#include "../lv_image_decoder.h"
 
 #if LV_USE_DRAW_VG_LITE
 

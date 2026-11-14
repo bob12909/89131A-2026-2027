@@ -14,10 +14,10 @@ extern "C" {
  *      INCLUDES
  *********************/
 
-#include "../../core/lv_obj_private.h"
-#include "../../lvgl_public.h"
+#include "lv_roller.h"
 
-#if LV_USE_ROLLER
+#if LV_USE_ROLLER != 0
+#include "../../core/lv_obj_private.h"
 
 /*********************
  *      DEFINES
@@ -29,9 +29,6 @@ extern "C" {
 
 struct _lv_roller_t {
     lv_obj_t obj;
-#if LV_USE_TRANSLATION
-    char * options_translation_tag; /**< Translation tag for the options*/
-#endif
     uint32_t option_cnt;          /**< Number of options*/
     uint32_t sel_opt_id;          /**< Index of the current option*/
     uint32_t sel_opt_id_ori;      /**< Store the original index on focus*/

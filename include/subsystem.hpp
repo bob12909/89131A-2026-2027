@@ -4,7 +4,7 @@
 #include "pros/motor_group.hpp"
 #pragma once
 
-inline pros::adi::DigitalOut intake_pistion('B');
+inline pros::adi::DigitalOut intake_pistion('B',true);
 inline pros::Controller master(pros::E_CONTROLLER_MASTER);
 inline pros::Imu Bob( 13);
 inline pros::MotorGroup lefty({15, 1}); 

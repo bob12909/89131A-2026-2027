@@ -20,7 +20,7 @@
  * SOFTWARE.
  */
 
-#include "../../lvgl_public.h"
+#include "../../lv_conf_internal.h"
 #if LV_USE_THORVG_INTERNAL
 
 #ifndef _TVG_INLIST_H_
@@ -103,7 +103,7 @@ struct Inlist
         if (element == tail) tail = element->prev;
     }
 
-    bool empty() const
+    bool empty()
     {
         return head ? false : true;
     }
