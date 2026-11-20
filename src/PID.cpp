@@ -53,20 +53,14 @@ void PID(double deg) {
     lefty.move(0);
     righty.move(0);
 }
-    void drivey(double msec) { 
-    lefty.move(-127); 
-    righty.move(127);
-    pros::delay(msec);
-    lefty.move(0); 
-    righty.move(0);
+    void drivey(double inches) { 
+    lefty.move_absolute(26.04 * inches, 127); 
+    righty.move_absolute(-26.04 * inches, 127);
     pros::delay(50);
 }
-void bdrivey(double msec) { 
-    lefty.move(127); 
-    righty.move(-127);
-    pros::delay(msec);
-    lefty.move(0); 
-    righty.move(0);
+void bdrivey(double inches) {
+    lefty.move_absolute(26.04 * inches, 127); 
+    righty.move_absolute(-26.04 * inches, 127);
     pros::delay(50);
 }
 void rightt(double msec) { 

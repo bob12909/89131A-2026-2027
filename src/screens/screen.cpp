@@ -223,11 +223,12 @@ lv_obj_t* roler2;
     // Red: 80% to maximum
     return lv_color_hex(0xFF0000);
 }
-    std::string pos = std::to_string(extra.get_position());
+    std::string pos;
     void refresh_screen(lv_event_t * event) {
         // std::string pos = std::to_string(extra.get_position());
-        std::string pos = std::to_string(extra.get_position());
+        pos = std::to_string(extra.get_position());
         Screens::init();
+        Screens::show_debug();
     }
     
     void update_motor_colors(lv_timer_t* timer)

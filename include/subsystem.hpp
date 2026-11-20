@@ -2,6 +2,7 @@
 #include "pros/adi.hpp"
 #include "pros/imu.hpp"
 #include "pros/motor_group.hpp"
+#include "pros/motors.h"
 #pragma once
 
 inline pros::adi::DigitalOut intake_pistion('B',true);

@@ -40,12 +40,13 @@ void kenzy() {
             intake_claw.move(0);
 			intake.move(0);
 		}
-	}
+	
 		int dir = master.get_analog(ANALOG_LEFT_Y);    // Gets amount forward/backward from left joystick
 		int turn = master.get_analog(ANALOG_RIGHT_X);  // Gets the turn left/right from right joystick
 		lefty.move(dir - turn);                      // Sets left motor voltage
 		righty.move(-dir - turn);                     // Sets right motor voltage
 		pros::delay(20);
+	}
 	}
 
 void shyloh() {
