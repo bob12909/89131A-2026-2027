@@ -36,9 +36,12 @@
 
 #include "api.h"
 
-/**
- * You should add more #includes here
- */
+
+#include "ui/buttons.hpp"
+#include "ui/screens.hpp"
+#include "ui/fonts.hpp"
+#include "ui/imgs.hpp"
+#include "ui/themes.hpp"
 //#include "okapi/api.hpp"
 
 /**

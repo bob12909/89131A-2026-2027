@@ -15,3 +15,4 @@ inline pros::MotorGroup lift1({-6,7});
 inline pros::Motor intake_claw(8);
 inline pros::Motor clawlift(5);
 inline pros::Motor intake(14);
+inline pros::Motor extra(11);

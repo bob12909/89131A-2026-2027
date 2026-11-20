@@ -4,15 +4,17 @@
 #include "pros/rtos.hpp"
 #include <math.h>
 
+namespace PIDS {
+    void PID(double deg);
+    void odom(double xd, double yd);
+    void lift(double hieght);
+    void dlift(double hieght);
+    void drivey(double sec);
+    void bdrivey(double sec);
+    void rightt(double msec);
+    void leftt(double msec);
+}
 
-void PID(double deg);
-void odom(double xd, double yd);
-void lift(double hieght);
-void dlift(double hieght);
-void drivey(double sec);
-void bdrivey(double sec);
-void rightt(double msec);
-void leftt(double msec);
 
 extern double ki;
 extern double kp;

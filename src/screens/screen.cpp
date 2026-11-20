@@ -1,9 +1,6 @@
-    #include "ui/screens.hpp"
-    #include "ui/themes.hpp"
-    #include "ui/buttons.hpp"
-    #include "subsystem.hpp"
-    #include "fonts.hpp"
-    #include "imgs.hpp"
+#include "main.h"
+#include "api.h"
+#include "subsystem.hpp"
 #include <cstdint>
     #include <string>
     int ID = 0;
@@ -226,9 +223,10 @@ lv_obj_t* roler2;
     // Red: 80% to maximum
     return lv_color_hex(0xFF0000);
 }
-std::string pos = std::to_string(lift1.get_position(1));;
+    std::string pos = std::to_string(extra.get_position());
     void refresh_screen(lv_event_t * event) {
-        pos = std::to_string(lift1.get_position(1));
+        // std::string pos = std::to_string(extra.get_position());
+        std::string pos = std::to_string(extra.get_position());
         Screens::init();
     }
     

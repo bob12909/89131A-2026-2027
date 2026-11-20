@@ -9,18 +9,16 @@
 #include <cstdint>
 #include "main.h"
 #include "ui/initalize.cpp"
-#include "ui/screens.hpp"
 #include "pros/adi.hpp"
  #include <string>
  #include "subsystem.hpp"
 
 void initialize() {
-	
     x.reset_position();
 	Themes::set(Themes::ID::MC);
 	initializeGUI();
 	Screens::init();
-	Screens::show_main();
+	 Screens::show_debug();
 }
 
 /**
@@ -73,6 +71,8 @@ void opcontrol() {
 	intake_claw.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 	clawlift.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 	while (true) {
+
+		
 		if (name == "kenzy"){
 		kenzy();	
 	}
