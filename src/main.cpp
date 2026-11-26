@@ -15,10 +15,10 @@
 
 void initialize() {
     x.reset_position();
-	Themes::set(Themes::ID::MC);
+	Themes::set(Themes::ID::Tung_Tung);
 	initializeGUI();
 	Screens::init();
-	 Screens::show_debug();
+	 Screens::show_main();
 }
 
 /**

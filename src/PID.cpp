@@ -12,7 +12,7 @@ double ki = 0;
 double kp = 0;
 double kd = 0;
 double wheel = 2 * PI * 1.375;
-void PID(double deg) {
+void PIDS::PID(double deg) {
     ki = 0.01;
     kp = 3;
     kd = 12;
@@ -53,17 +53,17 @@ void PID(double deg) {
     lefty.move(0);
     righty.move(0);
 }
-    void drivey(double inches) { 
+    void PIDS::drivey(double inches) { 
+    lefty.move_absolute(-26.04 * inches, 127); 
+    righty.move_absolute(26.04 * inches, 127);
+    pros::delay(50);
+}
+void PIDS::bdrivey(double inches) {
     lefty.move_absolute(26.04 * inches, 127); 
     righty.move_absolute(-26.04 * inches, 127);
     pros::delay(50);
 }
-void bdrivey(double inches) {
-    lefty.move_absolute(26.04 * inches, 127); 
-    righty.move_absolute(-26.04 * inches, 127);
-    pros::delay(50);
-}
-void rightt(double msec) { 
+void PIDS::rightt(double msec) { 
     lefty.move(127); 
     righty.move(127);
     pros::delay(msec);
@@ -71,7 +71,7 @@ void rightt(double msec) {
     righty.move(0);
     pros::delay(50);
 }
-void leftt(double msec) { 
+void PIDS::leftt(double msec) { 
     lefty.move(-127); 
     righty.move(-127);
     pros::delay(msec);
@@ -79,7 +79,7 @@ void leftt(double msec) {
     righty.move(0);
     pros::delay(50);
 }
-void odom(double xd,double yd) {
+void PIDS::odom(double xd,double yd) {
     kp = 3;
     ki = 0.01;
     kd = 12;

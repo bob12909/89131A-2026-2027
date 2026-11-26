@@ -6,7 +6,7 @@ void kenzy() {
 	while (true) {
 		if (master.get_digital(DIGITAL_L2)) {
     	lift1.move(127);
-		clawlift.move_absolute(-1000, 127);
+		clawlift.move_absolute(1000, 127);
 		}
 		else if (master.get_digital(DIGITAL_L1)) {
 			lift1.move(-127);
@@ -53,7 +53,7 @@ void shyloh() {
 	while (true) {
     	if (master.get_digital(DIGITAL_L2)) {
     	lift1.move(127);
-		clawlift.move_absolute(-1000, 127);
+		clawlift.move_absolute(1000, 127);
 		
 		}
 		else if (master.get_digital(DIGITAL_R2)) {

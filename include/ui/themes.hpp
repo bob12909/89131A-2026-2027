@@ -9,7 +9,8 @@ namespace Themes {
         AVHS,
         MC,
         DSA,
-        Dog
+        Dog,
+        Tung_Tung
     };
 
     struct Colours {
@@ -62,6 +63,13 @@ namespace Themes {
         .bc1          = lv_color_hex(0XFFFFFF),
         .bc2          = lv_color_hex(0x827858)
     };
+    inline const Colours Tung_Tung = {
+        .background   = &Tung,
+        .bgx          = 0,
+        .bgy          = 0,
+        .bc1          = lv_color_hex(0x8f8e8d),
+        .bc2          = lv_color_hex(0xb8ac06)
+    };
 
     inline const Colours* current = &AVHS;
 
@@ -77,6 +85,9 @@ namespace Themes {
                 return DSA;
             case ID::Dog:
                 return Dog;
+            case ID::Tung_Tung:
+                return Tung_Tung;
+                
         }
 
         return AVHS;
