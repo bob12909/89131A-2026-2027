@@ -1,12 +1,16 @@
 
 #include "PID.hpp"
 inline pros::adi::DigitalOut intake_pistion('B');
-inline pros::Imu Bob(19);
+inline pros::Imu Bob( 13);
 inline pros::MotorGroup lefty({15, 1}); 
 inline pros::MotorGroup righty({16, 17});
 inline pros::Rotation x(20);
 inline pros::Rotation y(21);
 inline pros::MotorGroup lift1({-6,7});
+inline pros::Motor intake_claw(-8);
+inline pros::Motor clawlift(-9);
+inline pros::Motor intake(14);
+inline pros::Motor extra(11);
 const double PI = 3.14159265358979323846;
 double ki = 0;
 double kp = 0;
@@ -53,30 +57,74 @@ void PIDS::PID(double deg) {
     lefty.move(0);
     righty.move(0);
 }
+    double error;
+    double error2;
+    double power;
+    double power2;
     void PIDS::drivey(double inches) { 
-    lefty.move_absolute(-26.04 * inches, 127); 
-    righty.move_absolute(26.04 * inches, 127);
+    ki = 0.01;
+    kp = 3;
+    kd = 12;
+
+    lefty.tare_position();
+    righty.tare_position();
+
+    error = lefty.get_position() - (-26.04 * inches);
+    error2 = righty.get_position() - (26.04 * inches);
+    power = error * kp;
+    power2 = error2 * kp;
+    lefty.move_absolute(-26.04 * inches, power); 
+    righty.move_absolute(26.04 * inches, power);
     pros::delay(50);
 }
 void PIDS::bdrivey(double inches) {
+  ki = 0.01;
+    kp = 3;
+    kd = 12;
+
+
+    lefty.tare_position();
+    righty.tare_position();
+
+    error = lefty.get_position() - (26.04 * inches);
+    error2 = righty.get_position() - (-26.04 * inches);
+    power = error * kp;
+    power2 = error2 * kp;
     lefty.move_absolute(26.04 * inches, 127); 
     righty.move_absolute(-26.04 * inches, 127);
     pros::delay(50);
 }
-void PIDS::rightt(double msec) { 
-    lefty.move(127); 
-    righty.move(127);
-    pros::delay(msec);
-    lefty.move(0); 
-    righty.move(0);
+void PIDS::rightt(double inches) { 
+    ki = 0.01;
+    kp = 3;
+    kd = 12;
+
+   
+    lefty.tare_position();
+    righty.tare_position();
+
+    error = lefty.get_position() - (26.04 * inches);
+    error2 = righty.get_position() - (26.04 * inches);
+    power = error * kp;
+    power2 = error2 * kp;
+    lefty.move_absolute(26.04 * inches, 127); 
+    righty.move_absolute(26.04 * inches, 127);
     pros::delay(50);
 }
-void PIDS::leftt(double msec) { 
-    lefty.move(-127); 
-    righty.move(-127);
-    pros::delay(msec);
-    lefty.move(0); 
-    righty.move(0);
+void PIDS::leftt(double inches) { 
+  ki = 0.01;
+    kp = 3;
+    kd = 12;
+
+    lefty.tare_position();
+    righty.tare_position();
+
+    error = lefty.get_position() - (-26.04 * inches);
+    error2 = righty.get_position() - (-26.04 * inches);
+    power = error * kp;
+    power2 = error2 * kp;
+    lefty.move_absolute(-26.04 * inches, power); 
+    righty.move_absolute(-26.04 * inches, power);
     pros::delay(50);
 }
 void PIDS::odom(double xd,double yd) {

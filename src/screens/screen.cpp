@@ -45,7 +45,7 @@ lv_obj_t* roler2;
     lv_color_t  med2 = lv_color_hex(0xebcc5e);
     lv_color_t  burn1 = lv_color_hex(0x2f0000);
     lv_color_t  burn2 = lv_color_hex(0x220000);
-    double auton_select = 7;
+    double auton_select = 1;
     lv_color_t  qc1 = lv_color_hex(0x8f8e8d);
     lv_color_t  qc2 = lv_color_hex(0x212121);
     lv_color_t  qc3 = lv_color_hex(0x8f8e8d);

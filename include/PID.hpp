@@ -11,7 +11,7 @@ namespace PIDS {
     void dlift(double hieght);
     void drivey(double inches);
     void bdrivey(double inches);
-    void rightt(double msec);
+    void rightt(double inches);
     void leftt(double msec);
 }
 

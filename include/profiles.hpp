@@ -21,7 +21,7 @@ void kenzy() {
 			intake.move(-127);
 		}
 		else if (master.get_digital(DIGITAL_B)) {
-			clawlift.move_absolute(0, 127);
+			clawlift.move( 127);
 			
 		}
 		else if (master.get_digital(DIGITAL_Y)) {
@@ -58,7 +58,7 @@ void shyloh() {
 		}
 		else if (master.get_digital(DIGITAL_R2)) {
 			lift1.move(-127);
-			clawlift.move_absolute(0, 127);
+			
 		}
 		else if (master.get_digital(DIGITAL_L1)) {
 			intake_claw.move(127);
@@ -70,7 +70,7 @@ void shyloh() {
 			clawlift.move(-127);
 		}
 		else if (master.get_digital(DIGITAL_RIGHT)) {
-			clawlift.move_absolute(0, 127);
+			clawlift.move(127);
 		}
 		else if (master.get_digital(DIGITAL_B)) {
 			intake_claw.move(127);

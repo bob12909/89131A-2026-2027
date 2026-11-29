@@ -594,7 +594,7 @@
     "upload_options": {
       "icon": "alien",
       "slot": 2,
-      "after": "screen",
+      "after": "run",
       "description": "17+ hours for ts"
     },
     "use_early_access": true
