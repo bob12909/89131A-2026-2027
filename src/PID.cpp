@@ -66,8 +66,8 @@ void PIDS::PID(double deg) {
     kp = 3;
     kd = 12;
 
-    lefty.tare_position();
-    righty.tare_position();
+    lefty.tare_position_all();
+    righty.tare_position_all();
 
     error = lefty.get_position() - (-26.04 * inches);
     error2 = righty.get_position() - (26.04 * inches);
@@ -83,8 +83,8 @@ void PIDS::bdrivey(double inches) {
     kd = 12;
 
 
-    lefty.tare_position();
-    righty.tare_position();
+    lefty.tare_position_all();
+    righty.tare_position_all();
 
     error = lefty.get_position() - (26.04 * inches);
     error2 = righty.get_position() - (-26.04 * inches);
@@ -92,7 +92,7 @@ void PIDS::bdrivey(double inches) {
     power2 = error2 * kp;
     lefty.move_absolute(26.04 * inches, 127); 
     righty.move_absolute(-26.04 * inches, 127);
-    pros::delay(50);
+   
 }
 void PIDS::rightt(double inches) { 
     ki = 0.01;
@@ -100,8 +100,8 @@ void PIDS::rightt(double inches) {
     kd = 12;
 
    
-    lefty.tare_position();
-    righty.tare_position();
+    lefty.tare_position_all();
+    righty.tare_position_all();
 
     error = lefty.get_position() - (26.04 * inches);
     error2 = righty.get_position() - (26.04 * inches);
@@ -109,15 +109,15 @@ void PIDS::rightt(double inches) {
     power2 = error2 * kp;
     lefty.move_absolute(26.04 * inches, 127); 
     righty.move_absolute(26.04 * inches, 127);
-    pros::delay(50);
+   
 }
 void PIDS::leftt(double inches) { 
   ki = 0.01;
     kp = 3;
     kd = 12;
 
-    lefty.tare_position();
-    righty.tare_position();
+    lefty.tare_position_all();
+    righty.tare_position_all();
 
     error = lefty.get_position() - (-26.04 * inches);
     error2 = righty.get_position() - (-26.04 * inches);

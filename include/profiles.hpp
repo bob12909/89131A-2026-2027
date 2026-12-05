@@ -4,6 +4,11 @@
 int counter = 0;
 void kenzy() {
 	while (true) {
+		if (master.get_digital(DIGITAL_A)){
+
+			clawlift.move_absolute(2000, 127);
+			lift1.move_absolute(-3750, 127);
+		}
 		if (master.get_digital(DIGITAL_L2)) {
     	lift1.move(127);
 		clawlift.move_absolute(1000, 127);

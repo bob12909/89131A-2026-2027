@@ -12,7 +12,7 @@ namespace PIDS {
     void drivey(double inches);
     void bdrivey(double inches);
     void rightt(double inches);
-    void leftt(double msec);
+    void leftt(double inches);
 }
 
 
