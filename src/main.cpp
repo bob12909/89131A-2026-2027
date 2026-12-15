@@ -3,22 +3,25 @@
 #include "liblvgl/lv_init.h"
 #include "liblvgl/tick/lv_tick.h"
 #include "profiles.hpp"
+#include "pros/colors.hpp"
 #include "pros/motors.h"
 #include "pros/llemu.hpp"
 #include "pros/rtos.hpp"
 #include <cstdint>
 #include "main.h"
+#include "pros/screen.hpp"
 #include "ui/initalize.cpp"
 #include "pros/adi.hpp"
  #include <string>
  #include "subsystem.hpp"
 
 void initialize() {
-    x.reset_position();
 	Themes::set(Themes::ID::Tung_Tung);
 	initializeGUI();
-	Screens::init();
-	 Screens::show_main();
+	
+    x.reset_position();
+	
+	
 }
 
 /**
@@ -66,19 +69,20 @@ void competition_initialize() {}
  * task, not resume it from where it left off.
  */
 void opcontrol() {
-	
+	Screens::init();
+	Screens::show_debug();
 	lift1.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 	intake_claw.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 	clawlift.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 	while (true) {
 
 		
-		if (name == "kenzy"){
-		kenzy();	
-	}
-		else if(name == "shyloh") {
-		shyloh();
-	}
+	// 	if (name == "kenzy"){
+	// 	kenzy();	
+	// }
+	// 	else if(name == "shyloh") {
+	// 	shyloh();
+	// }
 		
 		
 		lefty.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
